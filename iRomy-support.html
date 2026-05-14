@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iRomy – Assistance</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue: #1A56E8;
+    --blue-light: #EEF3FF;
+    --blue-mid: #4F78F1;
+    --orange: #E86A1A;
+    --orange-light: #FFF3EE;
+    --green: #1A9E75;
+    --green-light: #E8F8F3;
+    --red: #E84B4A;
+    --red-light: #FEF0F0;
+    --purple: #7F77DD;
+    --purple-light: #EEEDFE;
+    --text: #1a1a2e;
+    --text-muted: #6b7280;
+    --bg: #f8f9fc;
+    --white: #ffffff;
+    --border: #e5e7eb;
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--blue);
+    padding: 60px 24px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .app-icon {
+    width: 90px; height: 90px;
+    border-radius: 22px;
+    background: var(--white);
+    margin: 0 auto 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    position: relative; z-index: 1;
+  }
+  .hero h1 {
+    font-size: 36px; font-weight: 800;
+    color: var(--white);
+    letter-spacing: -0.5px;
+    position: relative; z-index: 1;
+  }
+  .hero p {
+    font-size: 17px; color: rgba(255,255,255,0.8);
+    margin-top: 8px;
+    position: relative; z-index: 1;
+  }
+
+  /* WAVE */
+  .wave {
+    display: block;
+    background: var(--blue);
+    height: 40px;
+    clip-path: ellipse(55% 100% at 50% 0%);
+    margin-top: -1px;
+  }
+
+  /* MAIN */
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-size: 13px; font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    margin: 40px 0 16px;
+  }
+
+  /* GAME CARDS */
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .game-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 16px;
+    text-align: center;
+  }
+  .game-card .icon-circle {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+  }
+  .game-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .game-card p  { font-size: 12px; color: var(--text-muted); line-height: 1.4; }
+
+  /* FAQ */
+  .faq-list { display: flex; flex-direction: column; gap: 10px; }
+  .faq-item {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+  .faq-item summary {
+    padding: 16px 20px;
+    font-weight: 700; font-size: 15px;
+    cursor: pointer;
+    list-style: none;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 12px;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: '+';
+    font-size: 20px; font-weight: 400;
+    color: var(--blue);
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+  .faq-item[open] summary::after { transform: rotate(45deg); }
+  .faq-item .answer {
+    padding: 0 20px 16px;
+    font-size: 14px; color: var(--text-muted);
+    line-height: 1.6;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+  }
+
+  /* CONTACT */
+  .contact-box {
+    background: var(--blue-light);
+    border: 1px solid #c7d8ff;
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    text-align: center;
+    margin-top: 8px;
+  }
+  .contact-box .emoji { font-size: 36px; margin-bottom: 12px; display: block; }
+  .contact-box h3 { font-size: 18px; font-weight: 800; color: var(--blue); margin-bottom: 8px; }
+  .contact-box p  { font-size: 14px; color: #3a5db8; line-height: 1.6; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="app-icon">🦄</div>
+  <h1>iRomy</h1>
+  <p>Application éducative pour enfants</p>
+</header>
+<div class="wave"></div>
+
+<main class="container">
+
+  <p class="section-title">Les jeux disponibles</p>
+  <div class="games-grid">
+    <div class="game-card">
+      <div class="icon-circle" style="background:#EEF3FF">🧩</div>
+      <h3>Puzzle</h3>
+      <p>Reconstitue des images</p>
+    </div>
+    <div class="game-card">
+      <div class="icon-circle" style="background:#EEEDFE">🧠</div>
+      <h3>Simon</h3>
+      <p>Jeu de mémoire</p>
+    </div>
+    <div class="game-card">
+      <div class="icon-circle" style="background:#FFF3EE">🎨</div>
+      <h3>Dessin</h3>
+      <p>Crée tes œuvres</p>
+    </div>
+    <div class="game-card">
+      <div class="icon-circle" style="background:#E8F8F3">🔲</div>
+      <h3>Memory</h3>
+      <p>Jeu de mémoire visuelle</p>
+    </div>
+    <div class="game-card">
+      <div class="icon-circle" style="background:#FEF0F0">❓</div>
+      <h3>Quiz</h3>
+      <p>Apprends à lire</p>
+    </div>
+    <div class="game-card">
+      <div class="icon-circle" style="background:#E8F8F3">✏️</div>
+      <h3>Écriture</h3>
+      <p>Trace les lettres</p>
+    </div>
+  </div>
+
+  <p class="section-title">Questions fréquentes</p>
+  <div class="faq-list">
+
+    <details class="faq-item">
+      <summary>Pour quel âge est conçue iRomy ?</summary>
+      <div class="answer">iRomy est conçue pour les enfants de 3 à 8 ans. Les activités sont adaptées pour accompagner l'apprentissage de la lecture, de l'écriture et de la mémoire de façon ludique.</div>
+    </details>
+
+    <details class="faq-item">
+      <summary>L'application fonctionne-t-elle sans connexion internet ?</summary>
+      <div class="answer">Oui, l'ensemble des jeux fonctionne en mode hors-ligne une fois l'application téléchargée. Aucune connexion n'est nécessaire pour jouer.</div>
+    </details>
+
+    <details class="faq-item">
+      <summary>L'application collecte-t-elle des données sur mon enfant ?</summary>
+      <div class="answer">Non. iRomy ne collecte aucune donnée personnelle. Aucun compte utilisateur n'est requis et aucune information n'est transmise à des tiers.</div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Comment réinitialiser la progression d'un jeu ?</summary>
+      <div class="answer">Dans chaque jeu, un bouton « Recommencer » te permet de repartir à zéro à tout moment. La progression est stockée uniquement sur l'appareil.</div>
+    </details>
+
+    <details class="faq-item">
+      <summary>L'application est-elle gratuite ?</summary>
+      <div class="answer">iRomy est disponible gratuitement sur l'App Store. Elle ne contient ni publicité, ni achat intégré.</div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Sur quels appareils fonctionne iRomy ?</summary>
+      <div class="answer">iRomy est compatible avec tous les iPhones et iPads sous iOS 16 ou version ultérieure.</div>
+    </details>
+
+  </div>
+
+  <p class="section-title">Nous contacter</p>
+  <div class="contact-box">
+    <span class="emoji">💌</span>
+    <h3>Une question ou un problème ?</h3>
+    <p>Pour toute demande d'assistance, signalement de bug ou suggestion d'amélioration, écris-nous directement depuis l'App Store en utilisant la fonction « Signaler un problème ».</p>
+  </div>
+
+</main>
+
+<footer>
+  © 2026 iRomy · Tous droits réservés
+</footer>
+
+</body>
+</html>
